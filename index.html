@@ -1,0 +1,58 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { SharkRun } from "@/components/SharkRun";
+
+const title = "상어 런 — 해산물 먹고 달리는 게임";
+const description =
+  "배고픈 상어가 되어 새우, 조개, 게, 오징어, 문어를 먹으며 달리세요. 점프와 슬라이드로 장애물을 피하는 달리기 게임.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+function Index() {
+  return (
+    <main className="bg-sea flex min-h-screen flex-col items-center px-3 py-6 sm:px-6 sm:py-10">
+      <div className="w-full max-w-5xl">
+        <header className="mb-4 flex items-end justify-between gap-4">
+          <h1 className="text-4xl text-primary sm:text-5xl">상어 런</h1>
+          <p className="text-right text-sm text-muted-foreground sm:text-base">
+            해산물을 먹고, 장애물은 피하고!
+          </p>
+        </header>
+
+        <SharkRun />
+
+        <section className="mt-6 grid gap-3 text-sm sm:grid-cols-3 sm:text-base">
+          <div className="rounded-2xl bg-card p-4 text-card-foreground">
+            <h2 className="text-lg text-accent">점프</h2>
+            <p className="mt-1 text-muted-foreground">
+              스페이스 또는 ↑ 키, 화면 터치. 공중에서 한 번 더 뛸 수 있어요.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-card p-4 text-card-foreground">
+            <h2 className="text-lg text-accent">슬라이드</h2>
+            <p className="mt-1 text-muted-foreground">
+              ↓ 키를 누르고 있으면 닻과 해파리 아래로 미끄러져 지나가요. 낚싯바늘 밑에서는 뛰지 마세요.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-card p-4 text-card-foreground">
+            <h2 className="text-lg text-accent">체력</h2>
+            <p className="mt-1 text-muted-foreground">
+              체력은 계속 줄어요. 해산물과 하트를 먹어 채우세요.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
